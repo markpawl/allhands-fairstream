@@ -52,6 +52,9 @@ requirement and no database server to run.
 
 ## Quick start
 
+Step-by-step instructions, including verification and troubleshooting, live in
+[SETUP.md](SETUP.md). The short version:
+
 ```bash
 # 1. build the web apps
 (cd web/fan && npm install && npm run build)
