@@ -1,0 +1,76 @@
+:root {
+  --bg: #0a0a0d;
+  --surface: #131318;
+  --line: #26262f;
+  --text: #f2f2f5;
+  --muted: #8b8b98;
+  --accent: #8b6cff;
+  --online: #43d17a;
+  --offline: #e0555a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+
+.shell { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
+h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+h2 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+.muted { color: var(--muted); font-size: 13px; margin: 0; }
+.error { color: var(--offline); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 32px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.card .label { color: var(--muted); font-size: 12px; }
+.card strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.card strong.warn { color: #e0a355; }
+
+section { margin-bottom: 36px; }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+input[type="month"] {
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.badge.on { border-color: var(--online); color: var(--online); }
+.badge.off { border-color: var(--offline); color: var(--offline); }
