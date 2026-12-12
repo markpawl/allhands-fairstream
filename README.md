@@ -64,7 +64,7 @@ Step-by-step instructions, including verification and troubleshooting, live in
 cp .env.example .env   # dev.sh sources .env, and it is gitignored
 
 # 3. run central, artist and accounting together
-scripts/dev.sh
+scripts/dev.sh        # Windows: scripts\dev.cmd
 ```
 
 `scripts/dev.sh` builds the three binaries into `.bin/`, defaults every port and

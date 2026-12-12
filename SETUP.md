@@ -11,7 +11,8 @@ Five pieces, three processes:
 Central never touches audio. When you press play, the fan app asks central for
 permission, then pulls the stream straight from the artist server.
 
-Commands below assume macOS; on Linux only the install step changes.
+Commands below assume macOS or Linux. There is a Windows section after the
+prerequisites, and a `scripts/dev.ps1` that mirrors `dev.sh`.
 
 ## 1. Prerequisites
 
@@ -28,6 +29,42 @@ brew install go node ffmpeg
 
 The first `go build` downloads the pinned toolchain and the two modules
 (`modernc.org/sqlite`, `golang.org/x/crypto`), so give it a network and a minute.
+
+### Windows
+
+```powershell
+winget install GoLang.Go
+winget install OpenJS.NodeJS.LTS
+winget install Gyan.FFmpeg
+```
+
+Reopen your terminal so `go`, `node` and `ffmpeg` land on `PATH`, then verify
+each with `go version`, `node -v`, `ffmpeg -version`.
+
+Install the web dependencies once:
+
+```powershell
+cd web\fan; npm install; cd ..\dashboard; npm install; cd ..\..
+```
+
+Run everything with the Windows script — it builds the binaries into
+`.bin\*.exe`, rebuilds the web apps when their sources changed, and starts all
+three services:
+
+```bat
+scripts\dev.cmd
+```
+
+`dev.cmd` calls `powershell -ExecutionPolicy Bypass -File scripts\dev.ps1`, so
+you don't need to change your execution policy. If you prefer Git Bash, plain
+`scripts/dev.sh` works there too, provided the file kept LF endings — that is
+what `.gitattributes` enforces.
+
+Windows will ask about firewall access the first time the binaries listen.
+Allow it on private networks, otherwise the browser cannot reach the artist
+server and playback fails. Everything after this point — health checks,
+publishing a track, the dashboard — matches the steps below, using `curl` from
+Git Bash or `curl.exe` from PowerShell.
 
 ## 2. Build
 
